@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar Install Troubleshooter</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#101828;--muted:#5d6b82;--line:#e3e8ef;--navy:#0f172a;--navy2:#1e3a5f;
+--sun:#f59e0b;--sun2:#d97706;--sunbg:#fff7e6;--ok:#067647;--okbg:#ecfdf3;--bad:#b42318;--badbg:#fef3f2;--blue:#175cd3;--bluebg:#eff8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+header{background:radial-gradient(1200px 300px at 85% -40%,rgba(245,158,11,.35),transparent),linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:20px 24px 0}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+h1{margin:0;font-size:24px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+h1 .logo{width:30px;height:30px;border-radius:8px;background:var(--sun);display:grid;place-items:center;color:var(--navy);font-size:17px}
+header p{margin:4px 0 0;opacity:.82;max-width:720px}
+.conn{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+.conn .dot{width:9px;height:9px;border-radius:50%;background:#fda29b}.conn .dot.ok{background:#6ce9a6}
+nav{display:flex;gap:4px;margin-top:16px}
+nav button{background:transparent;color:#cbd5e1;border:0;border-radius:10px 10px 0 0;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--ink)}nav button:hover:not(.on){background:rgba(255,255,255,.08)}
+main{max-width:1180px;margin:0 auto;padding:20px 24px 36px}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+h2{margin:0 0 4px;font-size:16.5px}h3{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;background:#fff;color:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #fde68a;border-color:var(--sun2)}
+.btn{border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;background:var(--navy2);color:#fff;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--navy)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sun{background:var(--sun);color:var(--navy)}.btn.sun:hover{background:var(--sun2);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{background:#f2f4f7}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.btn{flex:none}
+.msg{border-radius:10px;padding:9px 12px;font-size:14px;margin-top:10px;display:none}
+.msg.err{display:block;background:var(--badbg);color:var(--bad)}.msg.ok{display:block;background:var(--okbg);color:var(--ok)}
+.muted{color:var(--muted)}.small{font-size:12.5px}.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+/* chat layout */
+.chatgrid{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+.side .ex{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:7px;cursor:pointer;font:inherit;font-size:13.3px}
+.side .ex:hover{border-color:var(--sun);background:var(--sunbg)}.side .ex b{display:block;font-size:11.5px;color:var(--sun2);text-transform:uppercase;letter-spacing:.05em}
+.chat{display:flex;flex-direction:column;height:calc(100vh - 205px);min-height:520px;padding:0;overflow:hidden}
+.thread{flex:1;overflow:auto;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.welcome{margin:auto;text-align:center;color:var(--muted);max-width:520px}.welcome .big{font-size:42px}
+.m{max-width:86%;border-radius:14px;padding:11px 14px}
+.m.user{align-self:flex-end;background:var(--navy2);color:#fff;border-bottom-right-radius:4px}
+.m.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.m.bot.answer{border-left:4px solid var(--ok)}.m.bot.clarify{border-left:4px solid var(--blue)}.m.bot.refuse{border-left:4px solid var(--sun)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.answer .badge{color:var(--ok)}.clarify .badge{color:var(--blue)}.refuse .badge{color:var(--sun2)}
+.text{white-space:pre-wrap}
+.cite{display:inline-block;background:var(--sunbg);color:#92400e;border:1px solid #fde68a;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.cite:hover{background:#fde68a}
+details.src{margin-top:10px;font-size:13px}details.src summary{cursor:pointer;color:var(--muted);font-weight:600}
+.srcrow{display:grid;grid-template-columns:1fr 120px;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
+.srcrow .snip{color:var(--muted);font-size:12.5px;max-height:3.2em;overflow:hidden}
+.bar{height:7px;background:#eef1f6;border-radius:99px;overflow:hidden;margin-top:6px}.bar div{height:100%;background:var(--sun)}
+.gate{font-size:12px;color:var(--muted);margin-top:6px}
+.typing{align-self:flex-start;color:var(--muted);font-size:13px;display:flex;gap:8px;align-items:center}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sun);margin:0 2px;animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}@keyframes b{50%{transform:translateY(-5px);opacity:.5}}
+.composer{border-top:1px solid var(--line);padding:12px;display:flex;gap:10px;background:#fbfcfe}
+.composer textarea{resize:none;height:48px;min-height:48px}
+/* docs */
+.doclist .doc{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.doc .ic{width:36px;height:44px;border-radius:6px;background:#fee4e2;color:var(--bad);display:grid;place-items:center;font-size:10px;font-weight:800}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700;background:#f2f4f7;color:var(--muted)}
+.tag.demo{background:var(--sunbg);color:#92400e}.tag.user{background:var(--bluebg);color:var(--blue)}
+.drop{border:2px dashed #cbd5e1;border-radius:14px;padding:26px;text-align:center;color:var(--muted);cursor:pointer;transition:.2s}
+.drop.over,.drop:hover{border-color:var(--sun);background:var(--sunbg)}
+/* eval */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.tile .v{font-size:30px;font-weight:800;letter-spacing:-.02em}.tile .l{font-size:13px;color:var(--muted)}
+.tile.hero{background:linear-gradient(135deg,#fff3d6,#fff);border-color:#fcd34d}.tile.hero .v{color:var(--sun2)}
+.progress{height:10px;background:#e7ebf1;border-radius:999px;overflow:hidden;margin:14px 0 6px}.progress div{height:100%;width:0;background:var(--sun);transition:width .3s}
+table{width:100%;border-collapse:collapse;font-size:13.3px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#f8fafc}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.spec{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.spec .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.spec .v{font-weight:600}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px}
+@media(max-width:960px){.chatgrid,.two{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.chat{height:70vh}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div>
+      <h1><span class="logo">&#9728;</span>Solar Install Troubleshooter</h1>
+      <p>Answers installer questions from the manuals with page citations, asks a clarifying question when needed, and says "not in my documents" instead of guessing.</p>
+    </div>
+    <div class="conn" onclick="show('settings')"><span class="dot" id="connDot"></span><span id="connText">Looking for LM Studio...</span></div>
+  </div>
+  <nav>
+    <button data-tab="chat" class="on">Troubleshoot</button>
+    <button data-tab="docs">Documents</button>
+    <button data-tab="eval">Evaluate</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+</div></header>
+<main>
+  <section class="tab on" id="tab-chat">
+    <div class="chatgrid">
+      <div class="side">
+        <div class="card">
+          <h2>Try a field call</h2>
+          <p class="sub">Typical installer questions. The last one isn't in the manuals.</p>
+          <div id="examples"></div>
+          <label for="docFilter">Search in</label>
+          <select id="docFilter"><option value="">All documents</option></select>
+          <div class="row" style="margin-top:12px"><button class="btn ghost" id="newChat" style="flex:1">New conversation</button></div>
+        </div>
+      </div>
+      <div class="card chat">
+        <div class="thread" id="thread">
+          <div class="welcome" id="welcome"><div class="big">&#128295;</div>
+            <p><b>Describe what you're seeing on site.</b><br>Every answer cites the manual page it came from. Click a citation to open that page.</p></div>
+        </div>
+        <div class="composer">
+          <textarea id="q" placeholder="e.g. one micro is flashing orange and isn't in the app..."></textarea>
+          <button class="btn sun" id="send">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-docs">
+    <div class="two">
+      <div class="card">
+        <h2>Loaded documents</h2>
+        <p class="sub" id="docSummary"></p>
+        <div class="doclist" id="doclist"></div>
+        <label class="row" style="font-weight:500;margin-top:14px;gap:10px"><input type="checkbox" id="useDemo" style="width:auto;flex:none"> Include the built-in demo manuals</label>
+      </div>
+      <div class="card">
+        <h2>Add manuals</h2>
+        <p class="sub">Add public install guides and datasheets from a manufacturer's website. Text-based PDFs work best; scanned PDFs need OCR first.</p>
+        <div class="drop" id="drop">&#128196; Drop PDFs here, or click to choose<input type="file" id="file" accept="application/pdf,.pdf" multiple style="display:none"></div>
+        <div class="msg" id="docMsg"></div>
+        <h3>Where they're stored</h3>
+        <div class="small muted" id="docDir"></div>
+        <h3>About the demo manuals</h3>
+        <p class="small muted" style="margin:0">The built-in manuals (Helio Systems and Northline Power) are fictional: invented companies, products and values, written to look like real installer documentation so the assistant can be shown and measured without re-hosting anyone's manuals.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-eval">
+    <div class="card">
+      <div class="row" style="align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:2"><h2>How well does it find the right page, and refuse when it should?</h2>
+          <p class="sub" style="margin:0" id="evalSub">42 test questions: 32 with a known answer page in the manuals and 10 that the manuals don't cover.</p></div>
+        <div class="row" style="flex:none">
+          <button class="btn ghost" id="evalQuick">Quick check (search only)</button>
+          <button class="btn sun" id="evalFull">Full test (with the model)</button>
+          <button class="btn ghost" id="evalStop" disabled>Stop</button>
+        </div>
+      </div>
+      <div class="progress"><div id="ebar"></div></div>
+      <div class="small muted" id="estatus">Quick check takes seconds. Full test asks the model all 42 questions.</div>
+      <div class="msg" id="evalMsg"></div>
+      <div id="evalBody"></div>
+    </div>
+  </section>
+
+  <section class="tab" id="tab-settings">
+    <div class="two">
+      <div class="card">
+        <h2>Your machine</h2>
+        <p class="sub">Used to suggest a model that fits in memory and how long to wait for each answer.</p>
+        <div class="specs" id="specs"></div>
+      </div>
+      <div class="card">
+        <h2>Model server</h2>
+        <p class="sub">Finds LM Studio (or Ollama) on this computer automatically. Any OpenAI-compatible address works.</p>
+        <label for="url">Server address</label>
+        <div class="row"><input id="url" placeholder="http://localhost:1234/v1"><button class="btn ghost" id="scan">Scan</button></div>
+        <div class="hint" id="scanStatus"></div>
+        <label for="chatModel">Chat model</label><select id="chatModel"></select>
+        <label for="embed">Embedding model <span class="muted">(optional, improves search)</span></label><select id="embed"></select>
+        <div class="row">
+          <div><label for="timeout">Wait per answer (s)</label><input id="timeout" type="number" min="30"></div>
+          <div><label for="minScore">Refuse below match score</label><input id="minScore" type="number" step="0.05" min="0" max="1"></div>
+        </div>
+        <div class="hint">The match score is embedding similarity when an embedding model is set, otherwise keyword coverage. Use the Evaluate tab to tune it.</div>
+        <div class="row" style="margin-top:14px"><button class="btn" id="save" style="flex:none">Save settings</button><button class="btn ghost" id="useSuggested" style="flex:none">Use suggested</button><span></span></div>
+        <div class="msg" id="setMsg"></div>
+      </div>
+    </div>
+  </section>
+  <footer>Runs entirely on this computer &middot; <span id="dataDir"></span></footer>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S = null, history = [], busy = false;
+const EXAMPLES = [
+  ["Vague opener", "One of the micros on this job isn't right."],
+  ["Status light", "Micro LED is flashing orange and it's not showing in the app"],
+  ["Gateway", "Gateway network light is amber, homeowner's wifi works fine"],
+  ["Spec lookup", "What's the max DC input voltage and MPPT range on the StringMax 7.6?"],
+  ["Error code", "StringMax is showing E-041 and won't restart"],
+  ["Out of scope", "What permit do I need in Boise for a rooftop system?"],
+];
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function show(tab) {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.id === "tab-" + tab));
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.tab));
+function msg(el, text, ok) { el.className = "msg " + (text ? (ok ? "ok" : "err") : ""); el.textContent = text || ""; }
+
+/* ---------- state ---------- */
+function fill(sel, items, current, extra) {
+  sel.innerHTML = (extra || "") + items.map(m => `<option>${esc(m)}</option>`).join("");
+  if (current !== undefined && current !== null) sel.value = current;
+}
+function render(s) {
+  S = s;
+  const ok = !!s.server && s.chat_models.length;
+  $("#connDot").className = "dot" + (ok ? " ok" : "");
+  $("#connText").textContent = ok ? `${s.server.includes("1234") ? "LM Studio" : "Model server"} · ${s.config.chat || "pick a model"}` : "No model server found · open Settings";
+  const g = s.specs;
+  $("#specs").innerHTML = [["System", g.os], ["CPU cores", g.cpu_cores], ["Memory", g.ram_gb ? g.ram_gb + " GB" : "?"],
+    ["GPU", g.gpus.length ? g.gpus.map(x => `${x[0]} (${x[1]} GB)`).join(", ") : "None detected (CPU)"]]
+    .map(([k, v]) => `<div class="spec"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join("");
+  $("#url").value = s.server || s.config.base_url;
+  $("#scanStatus").innerHTML = s.server ? `<span class="ok">&#10003; Found ${s.chat_models.length} chat and ${s.embed_models.length} embedding model(s).</span>` + (s.suggested.chat ? ` Suggested: <b>${esc(s.suggested.chat)}</b>` : "")
+    : `<span class="no">Not found.</span> In LM Studio open the Developer tab and switch on <b>Start server</b>, then press Scan.`;
+  fill($("#chatModel"), s.chat_models, s.config.chat || s.suggested.chat);
+  fill($("#embed"), s.embed_models, s.config.embed, `<option value="">None: keyword search only</option>`);
+  $("#timeout").value = s.config.timeout;
+  $("#minScore").value = s.config.embed ? s.config.min_score : s.config.min_keyword_score;
+  const cur = $("#docFilter").value;
+  $("#docFilter").innerHTML = `<option value="">All documents</option>` + s.doc_names.map(d => `<option>${esc(d)}</option>`).join("");
+  $("#docFilter").value = s.doc_names.includes(cur) ? cur : "";
+  $("#useDemo").checked = s.config.use_demo_docs;
+  $("#docSummary").textContent = s.index_error ? "Indexing failed: " + s.index_error : `${s.docs.length} document(s), ${s.chunks} searchable passages, ${s.search_mode}.`;
+  $("#doclist").innerHTML = s.docs.map(d => `<div class="doc"><div class="ic">PDF</div><div><b>${esc(d.doc || d.file)}</b><br>
+    <span class="small muted">${d.pages} page(s) with text</span> <span class="tag ${d.source}">${d.source === "demo" ? "demo (fictional)" : "added by you"}</span>
+    ${d.error ? `<br><span class="small no">${esc(d.error)}</span>` : ""}</div>
+    <div>${d.source === "user" ? `<button class="btn ghost" onclick="removeDoc('${esc(d.file)}')">Remove</button>` : `<a class="btn ghost" href="/pdf/demo/${encodeURIComponent(d.file)}" target="_blank">Open</a>`}</div></div>`).join("") || `<p class="muted">No documents yet.</p>`;
+  $("#docDir").textContent = s.user_docs_dir;
+  $("#dataDir").textContent = "Settings, your PDFs and results: " + s.data_dir;
+}
+async function refresh(url) {
+  try { render(url ? await api("/api/scan", {url}) : await api("/api/state")); }
+  catch (e) { $("#connText").textContent = "App error: " + e.message; }
+}
+$("#scan").onclick = () => refresh($("#url").value.trim());
+$("#embed").onchange = () => { $("#minScore").value = $("#embed").value ? S.config.min_score : S.config.min_keyword_score; };
+$("#useSuggested").onclick = () => {
+  if (!S.suggested.chat) return msg($("#setMsg"), "Nothing to suggest yet: no models found.");
+  $("#chatModel").value = S.suggested.chat; $("#embed").value = S.suggested.embed || ""; $("#timeout").value = S.suggested.timeout; $("#embed").onchange();
+};
+$("#save").onclick = async () => {
+  const body = {base_url: $("#url").value.trim(), chat: $("#chatModel").value, embed: $("#embed").value, timeout: $("#timeout").value};
+  body[$("#embed").value ? "min_score" : "min_keyword_score"] = parseFloat($("#minScore").value);
+  try {
+    msg($("#setMsg"), "Saving" + (body.embed ? " and indexing the manuals with the embedding model (first time can take a minute)..." : "..."), true);
+    await api("/api/settings", body); await refresh(); msg($("#setMsg"), "Saved. Used for every answer from now on.", true);
+  } catch (e) { msg($("#setMsg"), e.message); }
+};
+
+/* ---------- chat ---------- */
+$("#examples").innerHTML = EXAMPLES.map(([t, q], i) => `<button class="ex" data-i="${i}"><b>${t}</b>${esc(q)}</button>`).join("");
+document.querySelectorAll(".ex").forEach(b => b.onclick = () => { $("#q").value = EXAMPLES[b.dataset.i][1]; send(); });
+function citeLinks(text, r) {
+  let html = esc(text);
+  (r.citations || []).forEach(c => {
+    const label = esc(`[${c.doc}, p.${c.page}]`);
+    const href = `/pdf/${c.source || "demo"}/${encodeURIComponent(c.file)}#page=${c.page}`;
+    html = html.split(label).join(`<a class="cite" href="${href}" target="_blank" title="Open ${esc(c.doc)} at page ${c.page}">${esc(c.doc)} p.${c.page}</a>`);
+  });
+  return html;
+}
+function botHtml(r) {
+  const badge = {answer: "&#10004; Answer", clarify: "? Clarifying question", refuse: "&#9888; Not in my documents"}[r.type];
+  const g = r.gate || {};
+  const srcs = (r.sources || []).map(h => `<div class="srcrow"><div><b>${esc(h.doc)}</b> p.${h.page}<div class="snip">${esc(h.text)}</div></div>
+    <div><span class="small">${(+h.score).toFixed(2)}</span><div class="bar"><div style="width:${Math.round(Math.min(1, h.score) * 100)}%"></div></div></div></div>`).join("");
+  return `<div class="badge">${badge}</div><div class="text">${citeLinks(r.text, r)}</div>
+    ${srcs ? `<details class="src"><summary>${r.type === "answer" ? "Sources used" : "Closest passages found"} (${r.sources.length})</summary>${srcs}</details>` : ""}
+    <div class="gate">${r.refused_by ? `Refused by: ${esc(r.refused_by)} &middot; ` : ""}best match ${(+(g.top_score || 0)).toFixed(2)} (needs &ge; ${g.min_score}${g.weak_match ? "; weak match, so the model was told to clarify or decline" : ""}) &middot; ${esc(g.mode || "")}${r.latency_s !== undefined ? ` &middot; ${r.latency_s}s` : ""}</div>`;
+}
+function add(role, html, cls) {
+  $("#welcome") && $("#welcome").remove();
+  const d = document.createElement("div"); d.className = cls; d.innerHTML = html;
+  $("#thread").appendChild(d); $("#thread").scrollTop = 1e9; return d;
+}
+async function send() {
+  const q = $("#q").value.trim(); if (!q || busy) return;
+  busy = true; $("#send").disabled = true; $("#q").value = "";
+  history.push({role: "user", content: q});
+  add("user", esc(q), "m user");
+  const t = add("bot", `<span class="dots"><span></span><span></span><span></span></span> Searching the manuals and asking the model...`, "typing");
+  try {
+    const r = await api("/api/chat", {history, doc: $("#docFilter").value});
+    t.remove(); add("bot", botHtml(r), "m bot " + r.type);
+    history.push({role: "assistant", content: r.text, type: r.type});
+  } catch (e) { t.remove(); add("bot", `<div class="badge" style="color:var(--bad)">Error</div>${esc(e.message)}`, "m bot refuse"); history.pop(); }
+  busy = false; $("#send").disabled = false; $("#q").focus();
+}
+$("#send").onclick = send;
+$("#q").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } };
+$("#newChat").onclick = () => { history = []; $("#thread").innerHTML = `<div class="welcome" id="welcome"><div class="big">&#128295;</div><p><b>New conversation.</b> Describe what you're seeing on site.</p></div>`; };
+
+/* ---------- documents ---------- */
+async function upload(files) {
+  for (const f of files) {
+    msg($("#docMsg"), `Adding ${f.name}...`, true);
+    const r = await fetch("/api/upload", {method: "POST", headers: {"X-Filename": encodeURIComponent(f.name)}, body: f});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) return msg($("#docMsg"), `${f.name}: ${j.error || r.statusText}`);
+  }
+  msg($("#docMsg"), "Indexing...", true); await refresh(); msg($("#docMsg"), `Added ${files.length} file(s). They're searchable now.`, true);
+}
+$("#drop").onclick = () => $("#file").click();
+$("#file").onchange = e => upload([...e.target.files]);
+["dragover", "dragenter"].forEach(ev => $("#drop").addEventListener(ev, e => { e.preventDefault(); $("#drop").classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => $("#drop").addEventListener(ev, e => { e.preventDefault(); $("#drop").classList.remove("over"); }));
+$("#drop").addEventListener("drop", e => upload([...e.dataTransfer.files].filter(f => f.name.toLowerCase().endsWith(".pdf"))));
+async function removeDoc(file) { await api("/api/docs", {remove: file}); refresh(); }
+$("#useDemo").onchange = async () => { await api("/api/docs", {use_demo_docs: $("#useDemo").checked}); refresh(); };
+
+/* ---------- evaluation ---------- */
+let erows = [];
+function scatter(s) {
+  // in-scope vs out-of-scope top scores on one axis, with the refusal threshold
+  const W = 600, H = 120, x = v => 130 + v * (W - 150);
+  const dots = (arr, y, col) => arr.map((v, i) => `<circle cx="${x(v)}" cy="${y + (i % 3) * 7 - 7}" r="5" fill="${col}" fill-opacity=".75"/>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto">
+    <line x1="130" x2="${W - 20}" y1="${H - 18}" y2="${H - 18}" stroke="#cbd5e1"/>
+    ${[0, .25, .5, .75, 1].map(t => `<text x="${x(t)}" y="${H - 4}" font-size="10" text-anchor="middle" fill="#5d6b82">${t}</text>`).join("")}
+    <line x1="${x(s.min_score)}" x2="${x(s.min_score)}" y1="6" y2="${H - 18}" stroke="#d97706" stroke-dasharray="4 3" stroke-width="2"/>
+    <text x="${x(s.min_score) + 5}" y="14" font-size="10.5" fill="#d97706">refuse below ${s.min_score}</text>
+    <text x="122" y="48" font-size="11" text-anchor="end" fill="#067647">answerable</text>${dots(s.in_scores, 44, "#12b76a")}
+    <text x="122" y="86" font-size="11" text-anchor="end" fill="#b42318">not in manuals</text>${dots(s.oos_scores, 82, "#f04438")}</svg>`;
+}
+function evalHtml(s, rows) {
+  const tiles = s.full ? `
+    <div class="tile hero"><div class="v">${s.oos_refused}%</div><div class="l">Out-of-scope questions correctly refused (${s.out_of_scope})</div></div>
+    <div class="tile"><div class="v">${s.answered}%</div><div class="l">In-scope questions answered with citations</div></div>
+    <div class="tile"><div class="v">${s.cited_expected_page}%</div><div class="l">Answers citing the expected page</div></div>
+    <div class="tile"><div class="v">${s.false_refusals}%</div><div class="l">In-scope wrongly refused &middot; ${s.clarify_rate}% asked a question first</div></div>`
+  : `<div class="tile hero"><div class="v">${s.hitk}%</div><div class="l">Right page in the top ${s.top_k} results (${s.in_scope} questions)</div></div>
+    <div class="tile"><div class="v">${s.hit1}%</div><div class="l">Right page ranked first</div></div>
+    <div class="tile"><div class="v">${s.oos_refused}%</div><div class="l">Out-of-scope refused by the score gate alone (${s.out_of_scope})</div></div>
+    <div class="tile"><div class="v">${s.in_scores.filter(v => v < s.min_score).length}</div><div class="l">In-scope questions the gate would wrongly refuse</div></div>`;
+  const table = rows.map(r => `<tr><td>${r.oos ? '<span class="tag">out of scope</span>' : '<span class="tag demo">in scope</span>'}</td><td>${esc(r.q)}</td>
+    <td>${(+r.top_score).toFixed(2)}</td><td class="small">${esc(r.top_hit)}</td>
+    <td>${r.oos ? (r.refused ? '<span class="ok">refused &#10003;</span>' : '<span class="no">answered &#10007;</span>') : (s.full ? (r.type === "answer" ? (r.cited_expected ? '<span class="ok">answer, right page &#10003;</span>' : '<span class="no">answer, other page</span>') : `<span class="no">${r.type}</span>`) : (r.hit1 ? '<span class="ok">#1 &#10003;</span>' : r.hitk ? '<span class="ok">top 5</span>' : '<span class="no">missed</span>'))}</td></tr>`).join("");
+  return `<div class="tiles" style="margin-top:16px">${tiles}</div>
+    <div class="two" style="margin-top:16px"><div><h3>Best match score per question</h3>${scatter(s)}
+      <p class="small muted">Green dots should sit right of the line and red dots left of it. Where they overlap, the model's own "not covered" answer is the second safety layer.</p></div>
+      <div><h3>Setup</h3><p class="small">${esc(s.mode)}${s.embed_model ? " &middot; " + esc(s.embed_model) : ""}${s.chat_model ? "<br>Chat model: " + esc(s.chat_model) : ""}${s.avg_latency_s ? "<br>Average " + s.avg_latency_s + "s per question" : ""}</p></div></div>
+    <h3>Every question</h3><div style="max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px"><table><thead><tr><th></th><th>Question</th><th>Score</th><th>Top result</th><th>Result</th></tr></thead><tbody>${table}</tbody></table></div>`;
+}
+async function pollEval() {
+  const j = await api("/api/job?since=" + erows.length);
+  erows.push(...j.rows);
+  $("#ebar").style.width = (j.total ? Math.round(100 * j.count / j.total) : 0) + "%";
+  $("#estatus").textContent = j.running ? `${j.full ? "Asking the model" : "Searching"}: question ${Math.min(j.count + 1, j.total)} of ${j.total}...` : (j.error ? "Stopped." : "Done.");
+  if (j.running) return setTimeout(pollEval, 600);
+  $("#evalQuick").disabled = $("#evalFull").disabled = false; $("#evalStop").disabled = true;
+  if (j.error) return msg($("#evalMsg"), j.error);
+  $("#evalBody").innerHTML = evalHtml(j.summary, erows);
+}
+async function runEval(full) {
+  msg($("#evalMsg"), "");
+  try { await api("/api/eval", {full}); } catch (e) { return msg($("#evalMsg"), e.message); }
+  erows = []; $("#evalQuick").disabled = $("#evalFull").disabled = true; $("#evalStop").disabled = false; pollEval();
+}
+$("#evalQuick").onclick = () => runEval(false);
+$("#evalFull").onclick = () => runEval(true);
+$("#evalStop").onclick = () => api("/api/stop", {});
+async function loadLastEval() {
+  const j = await api("/api/last_eval"); const e = j.eval_full || j.eval_retrieval;
+  if (e) { $("#evalBody").innerHTML = evalHtml(e.summary, e.rows); $("#estatus").textContent = "Showing the last saved run."; $("#ebar").style.width = "100%"; }
+}
+refresh().then(loadLastEval);
+</script>
+</body>
+</html>

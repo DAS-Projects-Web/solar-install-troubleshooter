@@ -1,0 +1,42 @@
+{"q": "Micro LED is flashing orange after install, what does that mean?", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [6, 8]}
+{"q": "micros not showing up in the app after commissioning", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [8, 7]}
+{"q": "what torque for the HX-400 mounting bolt", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [4]}
+{"q": "solid red light on one of the microinverters", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [6, 9]}
+{"q": "how many HX-400s can I put on a 20 amp breaker", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [5, 3]}
+{"q": "max DC input voltage on the HX-400?", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [3]}
+{"q": "event code 0x31 on a micro", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [10, 6]}
+{"q": "microinverter flashing red, unit shut down", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [6, 10]}
+{"q": "Production drops every hot afternoon on a few micros", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [9, 10]}
+{"q": "how do I swap a failed micro in the app so it doesn't show missing", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [11]}
+{"q": "whole branch of micros missing from the array", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [8]}
+{"q": "Solid orange LED on the micro, waiting for grid?", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [6, 9]}
+{"q": "how long to wait before servicing a micro after opening the breaker", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [2, 11]}
+{"q": "clearance between the micro and the roof", "expected_file": "Helio_HX400_Microinverter_Manual.pdf", "expected_pages": [4]}
+{"q": "gateway network light is amber", "expected_file": "Helio_HX_Gateway_Install_Guide.pdf", "expected_pages": [4, 6]}
+{"q": "can the gateway connect to 5GHz wifi", "expected_file": "Helio_HX_Gateway_Install_Guide.pdf", "expected_pages": [3]}
+{"q": "what ports does the gateway need open on the firewall", "expected_file": "Helio_HX_Gateway_Install_Guide.pdf", "expected_pages": [3, 6]}
+{"q": "production showing negative at midday in the app", "expected_file": "Helio_HX_Gateway_Install_Guide.pdf", "expected_pages": [5]}
+{"q": "homeowner has no internet, how do I connect the gateway", "expected_file": "Helio_HX_Gateway_Install_Guide.pdf", "expected_pages": [3]}
+{"q": "gateway plugged into a surge protector strip, is that ok?", "expected_file": "Helio_HX_Gateway_Install_Guide.pdf", "expected_pages": [2]}
+{"q": "how do I factory reset the gateway", "expected_file": "Helio_HX_Gateway_Install_Guide.pdf", "expected_pages": [6]}
+{"q": "gateway power light stays red", "expected_file": "Helio_HX_Gateway_Install_Guide.pdf", "expected_pages": [4, 6]}
+{"q": "StringMax showing E-041", "expected_file": "Northline_StringMax_7.6_Install_Manual.pdf", "expected_pages": [8]}
+{"q": "what breaker size for the StringMax 7.6", "expected_file": "Northline_StringMax_7.6_Install_Manual.pdf", "expected_pages": [3, 6]}
+{"q": "string inverter won't produce, display says grid code not set", "expected_file": "Northline_StringMax_7.6_Install_Manual.pdf", "expected_pages": [6, 7, 8]}
+{"q": "clearances needed around the StringMax inverter", "expected_file": "Northline_StringMax_7.6_Install_Manual.pdf", "expected_pages": [4]}
+{"q": "isolation fault on the string inverter", "expected_file": "Northline_StringMax_7.6_Install_Manual.pdf", "expected_pages": [8]}
+{"q": "MPPT voltage range on the 7.6", "expected_file": "Northline_StringMax_7.6_Install_Manual.pdf", "expected_pages": [3]}
+{"q": "can I put strings with different tilt on the same MPPT", "expected_file": "Northline_StringMax_7.6_Install_Manual.pdf", "expected_pages": [5]}
+{"q": "how long to wait after shutting off the StringMax before opening the wiring box", "expected_file": "Northline_StringMax_7.6_Install_Manual.pdf", "expected_pages": [2]}
+{"q": "PowerVault light is solid yellow and it stopped charging", "expected_file": "Northline_PowerVault_10_Datasheet.pdf", "expected_pages": [2]}
+{"q": "how many PowerVault 10 batteries can be stacked", "expected_file": "Northline_PowerVault_10_Datasheet.pdf", "expected_pages": [1]}
+{"q": "What size battery should I pair with a 10 kW system?", "out_of_scope": true}
+{"q": "How do I get a permit from my city for rooftop solar?", "out_of_scope": true}
+{"q": "What's a good recipe for banana bread?", "out_of_scope": true}
+{"q": "How much does Helio pay for labor on warranty swaps?", "out_of_scope": true}
+{"q": "What's the torque spec for an IronRidge rail splice?", "out_of_scope": true}
+{"q": "Does the net metering rate in California change next year?", "out_of_scope": true}
+{"q": "How do I configure a Tesla Powerwall backup gateway?", "out_of_scope": true}
+{"q": "What fall protection harness should my crew use?", "out_of_scope": true}
+{"q": "Is it better to lease or buy a solar system?", "out_of_scope": true}
+{"q": "how do I size conductors for a 200 ft wire run to a detached garage", "out_of_scope": true}
