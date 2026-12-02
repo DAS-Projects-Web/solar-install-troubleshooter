@@ -355,7 +355,7 @@ function evalHtml(s, rows) {
   : `<div class="tile hero"><div class="v">${s.hitk}%</div><div class="l">Right page in the top ${s.top_k} results (${s.in_scope} questions)</div></div>
     <div class="tile"><div class="v">${s.hit1}%</div><div class="l">Right page ranked first</div></div>
     <div class="tile"><div class="v">${s.oos_refused}%</div><div class="l">Out-of-scope refused by the score gate alone (${s.out_of_scope})</div></div>
-    <div class="tile"><div class="v">${s.in_scores.filter(v => v < s.min_score).length}</div><div class="l">In-scope questions the gate would wrongly refuse</div></div>`;
+    <div class="tile"><div class="v">${s.gate_false_refusals ?? s.in_scores.filter(v => v < s.min_score).length}</div><div class="l">In-scope questions the gate would wrongly refuse</div></div>`;
   const table = rows.map(r => `<tr><td>${r.oos ? '<span class="tag">out of scope</span>' : '<span class="tag demo">in scope</span>'}</td><td>${esc(r.q)}</td>
     <td>${(+r.top_score).toFixed(2)}</td><td class="small">${esc(r.top_hit)}</td>
     <td>${r.oos ? (r.refused ? '<span class="ok">refused &#10003;</span>' : '<span class="no">answered &#10007;</span>') : (s.full ? (r.type === "answer" ? (r.cited_expected ? '<span class="ok">answer, right page &#10003;</span>' : '<span class="no">answer, other page</span>') : `<span class="no">${r.type}</span>`) : (r.hit1 ? '<span class="ok">#1 &#10003;</span>' : r.hitk ? '<span class="ok">top 5</span>' : '<span class="no">missed</span>'))}</td></tr>`).join("");

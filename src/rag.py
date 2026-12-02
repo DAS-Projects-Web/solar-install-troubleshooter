@@ -66,12 +66,24 @@ class Retriever:
     def mode(self):
         return "hybrid (keywords + embeddings)" if self.embed_model else "keyword search"
 
+    def is_weak(self, hits):
+        """True when the best passages are a poor match. With embeddings BOTH signals must pass:
+        in the first real run, nomic-embed-text gave off-topic questions cosine scores (0.55-0.69)
+        overlapping real ones (0.64+), while keyword coverage still separated them."""
+        if not hits:
+            return True
+        keyword = max(h["keyword_score"] for h in hits)
+        if self.embed_model:
+            return hits[0]["score"] < config.MIN_SCORE or keyword < config.MIN_KEYWORD_SCORE
+        return keyword < config.MIN_KEYWORD_SCORE
+
     def min_score(self):
         return config.MIN_SCORE if self.embed_model else config.MIN_KEYWORD_SCORE
 
     def equipment_words(self):
         """Product words from the loaded document names (plus common field slang like 'micro')."""
-        words = {w for d in self.docs() for w in tokenize(d)} - set(tokenize(" ".join(GENERIC_WORDS)))
+        names = " ".join(re.sub(r"([a-z])(\d)", r"\1 \2", d, flags=re.I) for d in self.docs())  # HX400 -> HX 400
+        words = {w for w in tokenize(names) if not w.isdigit()} - set(tokenize(" ".join(GENERIC_WORDS)))
         return words | set(tokenize(" ".join(EQUIPMENT_ALIASES)))
 
     def mentions_equipment(self, text):
@@ -104,10 +116,12 @@ def respond(history, retriever, doc=None):
     recent_user = [m["content"] for m in history if m["role"] == "user"][-3:]
     hits = retriever.retrieve(" ".join(recent_user), doc=doc)
     top = hits[0]["score"] if hits else 0
-    gate = {"top_score": top, "min_score": retriever.min_score(), "mode": retriever.mode}
+    keyword = max((h["keyword_score"] for h in hits), default=0)
+    gate = {"top_score": top, "min_score": retriever.min_score(), "mode": retriever.mode,
+            "keyword_score": keyword, "min_keyword_score": config.MIN_KEYWORD_SCORE}
 
     asked = sum(1 for m in history if m.get("type") == "clarify")
-    weak = not hits or top < retriever.min_score()
+    weak = retriever.is_weak(hits)
     # A weak match that still names equipment we have manuals for ("one of the micros isn't right")
     # goes to the model so it can ask a clarifying question, like a phone agent would. Anything
     # else that scores low is refused before the model runs.

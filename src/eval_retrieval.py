@@ -33,12 +33,13 @@ def evaluate(full=False, log=print, on_row=None, should_stop=lambda: False):
         row = {"q": item["q"], "top_score": top, "oos": bool(item.get("out_of_scope")),
                "top_hit": f"{hits[0]['doc']} p.{hits[0]['page']}" if hits else ""}
         if row["oos"]:
-            row["refused"] = top < r.min_score()
+            row["refused"] = r.is_weak(hits)
         else:
             found = [(h["file"], h["page"]) for h in hits]
             good = {(item["expected_file"], p) for p in item["expected_pages"]}
             row["hit1"] = bool(found) and found[0] in good
             row["hitk"] = any(f in good for f in found)
+            row["gated"] = r.is_weak(hits)
         if full:
             res = respond([{"role": "user", "content": item["q"]}], r)
             row["type"], row["answer"] = res["type"], res["text"]
@@ -67,6 +68,7 @@ def summarize(rows, r, full):
          "embed_model": r.embed_model, "chat_model": config.CHAT_MODEL if full else "", "full": full,
          "hit1": pct(sum(x["hit1"] for x in ins), len(ins)), "hitk": pct(sum(x["hitk"] for x in ins), len(ins)),
          "top_k": config.TOP_K, "oos_refused": pct(sum(x["refused"] for x in oos), len(oos)),
+         "gate_false_refusals": sum(x.get("gated", False) for x in ins),
          "in_scores": sorted(x["top_score"] for x in ins), "oos_scores": sorted(x["top_score"] for x in oos)}
     if full:
         s["false_refusals"] = pct(sum(x["type"] == "refuse" for x in ins), len(ins))

@@ -66,7 +66,8 @@ CHAT_MODEL = os.getenv("CHAT_MODEL") or _auto_cfg.get("chat") or ""
 EMBED_MODEL = os.getenv("EMBED_MODEL", _auto_cfg.get("embed") or "")  # empty = keyword search only
 TIMEOUT = int(os.getenv("LLM_TIMEOUT") or _auto_cfg.get("timeout") or 600)
 
-# If the best match scores below this, refuse before the model even runs. Tuned with src/eval_retrieval.py.
+# If the best match scores below these, refuse before the model even runs (with embeddings, both must
+# pass). Tuned with src/eval_retrieval.py; see the README for the real-run numbers.
 MIN_SCORE = float(os.getenv("MIN_SCORE", "0.55"))                  # cosine similarity (embeddings)
 MIN_KEYWORD_SCORE = float(os.getenv("MIN_KEYWORD_SCORE", "0.3"))    # keyword match strength (no embeddings)
 
