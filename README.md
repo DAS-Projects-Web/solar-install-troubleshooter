@@ -72,7 +72,7 @@ python src/discover.py                # your hardware and the models LM Studio o
 - `src/retrieval.py`: BM25 + optional embeddings, fused with reciprocal rank fusion
 - `src/eval_retrieval.py`: the metrics
 - `src/app.py` + `src/ui.html`: the local web app; `src/discover.py`: LM Studio and hardware detection
-- `eval/questions.jsonl`: the 42 test questions with expected file and pages
+- `eval/questions.jsonl`: the 45 test questions (expected file and pages, out-of-scope, and vague openers)
 
 Tests run on Windows, Ubuntu and Arch Linux on every push, and the Windows .exe and Linux AppImage are built and smoke-tested (the AppImage inside Arch Linux too).
 

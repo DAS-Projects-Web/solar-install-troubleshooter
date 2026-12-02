@@ -153,7 +153,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px}
     <div class="card">
       <div class="row" style="align-items:flex-start;flex-wrap:wrap">
         <div style="flex:2"><h2>How well does it find the right page, and refuse when it should?</h2>
-          <p class="sub" style="margin:0" id="evalSub">42 test questions: 32 with a known answer page in the manuals and 10 that the manuals don't cover.</p></div>
+          <p class="sub" style="margin:0" id="evalSub">45 test questions: 32 with a known answer page, 10 the manuals don't cover, and 3 vague openers that should get a clarifying question.</p></div>
         <div class="row" style="flex:none">
           <button class="btn ghost" id="evalQuick">Quick check (search only)</button>
           <button class="btn sun" id="evalFull">Full test (with the model)</button>
@@ -161,7 +161,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px}
         </div>
       </div>
       <div class="progress"><div id="ebar"></div></div>
-      <div class="small muted" id="estatus">Quick check takes seconds. Full test asks the model all 42 questions.</div>
+      <div class="small muted" id="estatus">Quick check takes seconds. Full test asks the model all 45 questions.</div>
       <div class="msg" id="evalMsg"></div>
       <div id="evalBody"></div>
     </div>
@@ -351,12 +351,12 @@ function evalHtml(s, rows) {
     <div class="tile hero"><div class="v">${s.oos_refused}%</div><div class="l">Out-of-scope questions correctly refused (${s.out_of_scope})</div></div>
     <div class="tile"><div class="v">${s.answered}%</div><div class="l">In-scope questions answered with citations</div></div>
     <div class="tile"><div class="v">${s.cited_expected_page}%</div><div class="l">Answers citing the expected page</div></div>
-    <div class="tile"><div class="v">${s.false_refusals}%</div><div class="l">In-scope wrongly refused &middot; ${s.clarify_rate}% asked a question first</div></div>`
+    <div class="tile"><div class="v">${s.false_refusals}%</div><div class="l">In-scope wrongly refused &middot; ${s.vague_clarified ?? "-"}% of vague openers got a clarifying question</div></div>`
   : `<div class="tile hero"><div class="v">${s.hitk}%</div><div class="l">Right page in the top ${s.top_k} results (${s.in_scope} questions)</div></div>
     <div class="tile"><div class="v">${s.hit1}%</div><div class="l">Right page ranked first</div></div>
     <div class="tile"><div class="v">${s.oos_refused}%</div><div class="l">Out-of-scope refused by the score gate alone (${s.out_of_scope})</div></div>
     <div class="tile"><div class="v">${s.gate_false_refusals ?? s.in_scores.filter(v => v < s.min_score).length}</div><div class="l">In-scope questions the gate would wrongly refuse</div></div>`;
-  const table = rows.map(r => `<tr><td>${r.oos ? '<span class="tag">out of scope</span>' : '<span class="tag demo">in scope</span>'}</td><td>${esc(r.q)}</td>
+  const table = rows.filter(r => !r.vague).map(r => `<tr><td>${r.oos ? '<span class="tag">out of scope</span>' : '<span class="tag demo">in scope</span>'}</td><td>${esc(r.q)}</td>
     <td>${(+r.top_score).toFixed(2)}</td><td class="small">${esc(r.top_hit)}</td>
     <td>${r.oos ? (r.refused ? '<span class="ok">refused &#10003;</span>' : '<span class="no">answered &#10007;</span>') : (s.full ? (r.type === "answer" ? (r.cited_expected ? '<span class="ok">answer, right page &#10003;</span>' : '<span class="no">answer, other page</span>') : `<span class="no">${r.type}</span>`) : (r.hit1 ? '<span class="ok">#1 &#10003;</span>' : r.hitk ? '<span class="ok">top 5</span>' : '<span class="no">missed</span>'))}</td></tr>`).join("");
   return `<div class="tiles" style="margin-top:16px">${tiles}</div>

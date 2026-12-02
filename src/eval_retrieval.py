@@ -30,6 +30,15 @@ def evaluate(full=False, log=print, on_row=None, should_stop=lambda: False):
         t0 = time.time()
         hits = r.retrieve(item["q"])
         top = hits[0]["score"] if hits else 0
+        if item.get("expect") == "clarify":  # vague openers: only meaningful with the model
+            if full:
+                res = respond([{"role": "user", "content": item["q"]}], r)
+                rows.append({"q": item["q"], "vague": True, "oos": False, "type": res["type"], "answer": res["text"],
+                             "top_score": top, "top_hit": "", "latency_s": round(time.time() - t0, 1)})
+                log(f"VAG  -> {res['type']}  {item['q'][:60]}")
+                if on_row:
+                    on_row(rows[-1])
+            continue
         row = {"q": item["q"], "top_score": top, "oos": bool(item.get("out_of_scope")),
                "top_hit": f"{hits[0]['doc']} p.{hits[0]['page']}" if hits else ""}
         if row["oos"]:
@@ -61,6 +70,8 @@ def evaluate(full=False, log=print, on_row=None, should_stop=lambda: False):
 
 
 def summarize(rows, r, full):
+    vague = [x for x in rows if x.get("vague")]
+    rows = [x for x in rows if not x.get("vague")]
     ins = [x for x in rows if not x["oos"]]
     oos = [x for x in rows if x["oos"]]
     pct = lambda a, b: round(100 * a / b) if b else None  # noqa: E731
@@ -73,6 +84,8 @@ def summarize(rows, r, full):
     if full:
         s["false_refusals"] = pct(sum(x["type"] == "refuse" for x in ins), len(ins))
         s["clarify_rate"] = pct(sum(x["type"] == "clarify" for x in ins), len(ins))
+        s["vague"] = len(vague)
+        s["vague_clarified"] = pct(sum(x["type"] == "clarify" for x in vague), len(vague))
         answered = [x for x in ins if x["type"] == "answer"]
         s["answered"] = pct(len(answered), len(ins))
         s["cited_expected_page"] = pct(sum(bool(x.get("cited_expected")) for x in answered), len(answered))
@@ -92,6 +105,7 @@ def main():
     if full:
         print(f"In-scope wrongly refused: {s['false_refusals']}%   clarified first: {s['clarify_rate']}%")
         print(f"Answers citing the expected page: {s['cited_expected_page']}%   avg latency {s['avg_latency_s']}s")
+        print(f"Vague openers answered with a clarifying question: {s['vague_clarified']}% of {s['vague']}")
     print(f"In-scope top scores:     {s['in_scores'][:5]} ... lowest first")
     print(f"Out-of-scope top scores: {s['oos_scores'][-5:]} ... highest last")
 

@@ -35,7 +35,7 @@ def test_eval_questions_point_at_real_pages():
     qs = [json.loads(l) for l in (ROOT / "eval/questions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     assert sum(not q.get("out_of_scope") for q in qs) >= 30 and sum(bool(q.get("out_of_scope")) for q in qs) >= 10
     for q in qs:
-        if not q.get("out_of_scope"):
+        if not q.get("out_of_scope") and q.get("expect") != "clarify":
             assert q["expected_file"] in pages
             assert all(1 <= p <= pages[q["expected_file"]] for p in q["expected_pages"])
 

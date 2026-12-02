@@ -40,3 +40,6 @@
 {"q": "What fall protection harness should my crew use?", "out_of_scope": true}
 {"q": "Is it better to lease or buy a solar system?", "out_of_scope": true}
 {"q": "how do I size conductors for a 200 ft wire run to a detached garage", "out_of_scope": true}
+{"q": "One of the micros on this job isn't right", "expect": "clarify"}
+{"q": "my inverter isn't working", "expect": "clarify"}
+{"q": "something is off with the gateway", "expect": "clarify"}
