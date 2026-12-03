@@ -13,6 +13,7 @@ import threading
 import time
 import traceback
 import webbrowser
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlparse
 
@@ -22,6 +23,16 @@ from eval_retrieval import evaluate, load_questions
 from ingest import build_index, pdf_files
 from llm import LLMError
 from rag import Retriever, respond
+
+
+def short_path(p):
+    """Show a folder with the home directory as ~, so screenshots don't reveal the username."""
+    p = Path(p)
+    try:
+        return str(Path("~") / p.relative_to(Path.home()))
+    except ValueError:
+        return str(p)
+
 
 UI_FILE = config.RESOURCE_DIR / "src" / "ui.html"
 MAX_UPLOAD = 60 * 1024 * 1024
@@ -118,7 +129,7 @@ def state(scan_url=None):
                    "min_keyword_score": config.MIN_KEYWORD_SCORE, "use_demo_docs": config.USE_DEMO_DOCS},
         "docs": docs, "doc_names": r.docs() if r else [], "chunks": len(r.chunks) if r else 0,
         "search_mode": r.mode if r else "", "index_error": index_error,
-        "user_docs_dir": str(config.USER_DOCS_DIR), "data_dir": str(config.DATA_DIR),
+        "user_docs_dir": short_path(config.USER_DOCS_DIR), "data_dir": short_path(config.DATA_DIR),
     }
 
 
