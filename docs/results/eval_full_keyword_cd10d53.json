@@ -1,0 +1,766 @@
+{
+  "summary": {
+    "in_scope": 32,
+    "out_of_scope": 10,
+    "mode": "keyword search",
+    "min_score": 0.3,
+    "embed_model": "",
+    "chat_model": "llama-3.1-bonsaikraft-8b-instruct",
+    "full": true,
+    "hit1": 88,
+    "hitk": 100,
+    "top_k": 5,
+    "oos_refused": 100,
+    "gate_false_refusals": 1,
+    "in_scores": [
+      0.234,
+      0.314,
+      0.395,
+      0.432,
+      0.447,
+      0.458,
+      0.49,
+      0.53,
+      0.531,
+      0.574,
+      0.585,
+      0.599,
+      0.611,
+      0.617,
+      0.684,
+      0.686,
+      0.686,
+      0.697,
+      0.724,
+      0.737,
+      0.746,
+      0.809,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "oos_scores": [
+      0.0,
+      0.102,
+      0.14,
+      0.146,
+      0.181,
+      0.183,
+      0.185,
+      0.196,
+      0.222,
+      0.372
+    ],
+    "false_refusals": 3,
+    "clarify_rate": 0,
+    "vague": 3,
+    "vague_clarified": 100,
+    "answered": 97,
+    "cited_expected_page": 90,
+    "avg_latency_s": 4.7
+  },
+  "rows": [
+    {
+      "q": "Micro LED is flashing orange after install, what does that mean?",
+      "top_score": 0.617,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.6",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "The microinverter is producing power but cannot communicate with the gateway. Check the gateway's status lights and ensure it shows online in the Installer app [Helio HX400 Microinverter Manual, p.8]. If the gateway is offline, fix the gateway first. Confirm the serial number was scanned into Array Builder and run a new device scan from the gateway if necessary [Helio HX400 Microinverter Manual, p.8].",
+      "refused_by": null,
+      "citations": [
+        "Helio HX400 Microinverter Manual p.8"
+      ],
+      "cited_expected": true,
+      "latency_s": 7.9
+    },
+    {
+      "q": "micros not showing up in the app after commissioning",
+      "top_score": 0.531,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.7",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Check if the serial numbers were scanned into Array Builder during commissioning [Helio HX400 Microinverter Manual, p.7]. Also, confirm that the gateway shows online in the Installer app [Helio HX Gateway Install Guide, p.6]. If units are still missing after 2 hours, check that the gateway is plugged into an outlet on the same electrical service as the microinverters [Helio HX400 Microinverter Manual, p.8].",
+      "refused_by": null,
+      "citations": [
+        "Helio HX400 Microinverter Manual p.7",
+        "Helio HX Gateway Install Guide p.6",
+        "Helio HX400 Microinverter Manual p.8"
+      ],
+      "cited_expected": true,
+      "latency_s": 7.6
+    },
+    {
+      "q": "what torque for the HX-400 mounting bolt",
+      "top_score": 1.0,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.4",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Torque the mounting bolt to 9 N-m (80 in-lb). [Helio HX400 Microinverter Manual, p.4]",
+      "refused_by": null,
+      "citations": [
+        "Helio HX400 Microinverter Manual p.4"
+      ],
+      "cited_expected": true,
+      "latency_s": 3.2
+    },
+    {
+      "q": "solid red light on one of the microinverters",
+      "top_score": 1.0,
+      "oos": false,
+      "top_hit": "Helio HX Gateway Install Guide p.4",
+      "hit1": false,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "The solid red light indicates a DC input fault (module voltage below 22 V or above 60 V). Check the module connection and DC voltage [Helio HX400 Microinverter Manual, p.6].",
+      "refused_by": null,
+      "citations": [
+        "Helio HX400 Microinverter Manual p.6"
+      ],
+      "cited_expected": true,
+      "latency_s": 4.7
+    },
+    {
+      "q": "how many HX-400s can I put on a 20 amp breaker",
+      "top_score": 0.234,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.5",
+      "hit1": true,
+      "hitk": true,
+      "gated": true,
+      "type": "answer",
+      "answer": "No more than 12 units per branch circuit at 240 V [Helio HX400 Microinverter Manual, p.5]\n\nThis limit is specified in the Helio HX400 Microinverter Manual, page 5.",
+      "refused_by": null,
+      "citations": [
+        "Helio HX400 Microinverter Manual p.5"
+      ],
+      "cited_expected": true,
+      "latency_s": 5.1
+    },
+    {
+      "q": "max DC input voltage on the HX-400?",
+      "top_score": 0.432,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.3",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "The maximum DC input voltage is 60 V [Helio HX400 Microinverter Manual, p.3]",
+      "refused_by": null,
+      "citations": [
+        "Helio HX400 Microinverter Manual p.3"
+      ],
+      "cited_expected": true,
+      "latency_s": 2.8
+    },
+    {
+      "q": "event code 0x31 on a micro",
+      "top_score": 0.599,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.10",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "A ground fault has been detected by the microinverter. Inspect DC cables for damage and clear the fault from the app after repair [Helio HX400 Microinverter Manual, p.10].",
+      "refused_by": null,
+      "citations": [
+        "Helio HX400 Microinverter Manual p.10"
+      ],
+      "cited_expected": true,
+      "latency_s": 3.7
+    },
+    {
+      "q": "microinverter flashing red, unit shut down",
+      "top_score": 1.0,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.6",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Ground fault detected (GFDI). Check event code 0x31 on page 10 of the Helio HX400 Microinverter Manual [Helio HX400 Microinverter Manual, p.9].",
+      "refused_by": null,
+      "citations": [
+        "Helio HX400 Microinverter Manual p.9"
+      ],
+      "cited_expected": false,
+      "latency_s": 4.8
+    },
+    {
+      "q": "Production drops every hot afternoon on a few micros",
+      "top_score": 0.724,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.9",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Check clearances around the modules to ensure they are not obstructed by shading or debris, which can cause overheating and reduce output [Helio HX400 Microinverter Manual, p.9]. Derate above 65 C internal temperature is expected for the HX-400 microinverter.",
+      "refused_by": null,
+      "citations": [
+        "Helio HX400 Microinverter Manual p.9"
+      ],
+      "cited_expected": true,
+      "latency_s": 6.0
+    },
+    {
+      "q": "how do I swap a failed micro in the app so it doesn't show missing",
+      "top_score": 0.574,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.11",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "refuse",
+      "answer": "I found related documents but couldn't produce an answer I can back up with a citation. Here is where to look: Helio HX400 Microinverter Manual p.11; Helio HX400 Microinverter Manual p.8; Helio HX400 Microinverter Manual p.9",
+      "refused_by": "citation check",
+      "citations": [],
+      "latency_s": 6.2
+    },
+    {
+      "q": "whole branch of micros missing from the array",
+      "top_score": 0.686,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.8",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Check that branch's breaker and the trunk terminator.\n\n[Helio HX400 Microinverter Manual, p.5] Helio HX400 Microinverter Manual, page 5\nFor balanced phase loading, alternate the starting phase of each branch circuit where possible. The HX \nGateway must be powered from a circuit on the same service so power-line communication can reach every \nbranch.\nVoltage drop on the AC trunk should be kept below 2%. Use a larger conductor for the home run on long \nbranches.\n\n[citation removed: not in sources] Helio HX400 Microinverter Manual, page 8\nSymptom: a whole branch is missing from the app.\n1. Check that branch's breaker and the trunk terminator.\n\nNote: If the issue persists after checking the breaker and terminator, proceed with further troubleshooting steps as outlined in the manual.",
+      "refused_by": null,
+      "citations": [
+        "Helio HX400 Microinverter Manual p.5"
+      ],
+      "cited_expected": false,
+      "latency_s": 16.1
+    },
+    {
+      "q": "Solid orange LED on the micro, waiting for grid?",
+      "top_score": 0.684,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.6",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "The solid orange LED indicates that the unit is waiting for grid AC voltage or frequency to be within range (211 V and 264 V, and frequency between 59.3 Hz and 60.5 Hz) [Helio HX400 Microinverter Manual, p.9]. Check the AC breaker and grid voltage to ensure they are within these parameters.\n\nAdditionally, check if there are any issues with the electrical service that could be causing the voltage or frequency to be out of range [Helio HX400 Microinverter Manual, p.7].\n\n[Citation: S2, page 9]",
+      "refused_by": null,
+      "citations": [
+        "Helio HX400 Microinverter Manual p.9",
+        "Helio HX400 Microinverter Manual p.7"
+      ],
+      "cited_expected": true,
+      "latency_s": 10.6
+    },
+    {
+      "q": "how long to wait before servicing a micro after opening the breaker",
+      "top_score": 0.447,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.2",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "At least 5 minutes [Helio HX400 Microinverter Manual, p.2]",
+      "refused_by": null,
+      "citations": [
+        "Helio HX400 Microinverter Manual p.2"
+      ],
+      "cited_expected": true,
+      "latency_s": 2.6
+    },
+    {
+      "q": "clearance between the micro and the roof",
+      "top_score": 0.53,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.4",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Leave at least 2 cm clearance between the microinverter and the roof surface for cooling [Helio HX400 Microinverter Manual, p.4].",
+      "refused_by": null,
+      "citations": [
+        "Helio HX400 Microinverter Manual p.4"
+      ],
+      "cited_expected": true,
+      "latency_s": 3.6
+    },
+    {
+      "q": "gateway network light is amber",
+      "top_score": 1.0,
+      "oos": false,
+      "top_hit": "Helio HX Gateway Install Guide p.4",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "The gateway network light being amber indicates that the local network is OK but there's no cloud connection. Check the firewall port 443 to ensure it's allowed for outbound traffic [Helio HX Gateway Install Guide, p.4].",
+      "refused_by": null,
+      "citations": [
+        "Helio HX Gateway Install Guide p.4"
+      ],
+      "cited_expected": true,
+      "latency_s": 5.0
+    },
+    {
+      "q": "can the gateway connect to 5GHz wifi",
+      "top_score": 0.686,
+      "oos": false,
+      "top_hit": "Helio HX Gateway Install Guide p.3",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "No, according to [Helio HX Gateway Install Guide, p.3], page 3: \"Wi-Fi is supported on 2.4 GHz networks only. 5 GHz networks are not supported and will not appear in the network list.\"",
+      "refused_by": null,
+      "citations": [
+        "Helio HX Gateway Install Guide p.3"
+      ],
+      "cited_expected": true,
+      "latency_s": 5.2
+    },
+    {
+      "q": "what ports does the gateway need open on the firewall",
+      "top_score": 0.809,
+      "oos": false,
+      "top_hit": "Helio HX Gateway Install Guide p.4",
+      "hit1": false,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "The gateway needs outbound internet access on TCP port 443 (HTTPS) and UDP port 123 (time sync). [Helio HX Gateway Install Guide, p.3]",
+      "refused_by": null,
+      "citations": [
+        "Helio HX Gateway Install Guide p.3"
+      ],
+      "cited_expected": true,
+      "latency_s": 4.0
+    },
+    {
+      "q": "production showing negative at midday in the app",
+      "top_score": 1.0,
+      "oos": false,
+      "top_hit": "Helio HX Gateway Install Guide p.5",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Check that the production CT is not reversed. If it is, reverse the CT or use Settings > Metering > Invert CT in the app to correct it [Helio HX Gateway Install Guide, p.5].",
+      "refused_by": null,
+      "citations": [
+        "Helio HX Gateway Install Guide p.5"
+      ],
+      "cited_expected": true,
+      "latency_s": 4.7
+    },
+    {
+      "q": "homeowner has no internet, how do I connect the gateway",
+      "top_score": 1.0,
+      "oos": false,
+      "top_hit": "Helio HX Gateway Install Guide p.3",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Use a cellular modem (HX-CELL) in the USB port before powering on the gateway [Helio HX Gateway Install Guide, p.3].",
+      "refused_by": null,
+      "citations": [
+        "Helio HX Gateway Install Guide p.3"
+      ],
+      "cited_expected": true,
+      "latency_s": 3.5
+    },
+    {
+      "q": "gateway plugged into a surge protector strip, is that ok?",
+      "top_score": 0.585,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.8",
+      "hit1": false,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "No, it is not recommended to plug the gateway into a surge-protected power strip or a UPS [Helio HX Gateway Install Guide, p.2]. These devices can filter out power-line communication and prevent the gateway from functioning properly. The manual recommends powering the gateway from a dedicated 15 A or 20 A circuit on the same electrical service as the microinverters.",
+      "refused_by": null,
+      "citations": [
+        "Helio HX Gateway Install Guide p.2"
+      ],
+      "cited_expected": true,
+      "latency_s": 7.4
+    },
+    {
+      "q": "how do I factory reset the gateway",
+      "top_score": 1.0,
+      "oos": false,
+      "top_hit": "Helio HX Gateway Install Guide p.6",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Hold the Reset button for 15 seconds until all lights flash. This erases network settings but keeps the microinverter array map stored in the cloud.[Helio HX Gateway Install Guide, p.6]",
+      "refused_by": null,
+      "citations": [
+        "Helio HX Gateway Install Guide p.6"
+      ],
+      "cited_expected": true,
+      "latency_s": 4.1
+    },
+    {
+      "q": "gateway power light stays red",
+      "top_score": 1.0,
+      "oos": false,
+      "top_hit": "Helio HX Gateway Install Guide p.4",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "If the Power light stays red after one power cycle, open a replacement request in the Helio Partner Portal. [Helio HX Gateway Install Guide, p.6]",
+      "refused_by": null,
+      "citations": [
+        "Helio HX Gateway Install Guide p.6"
+      ],
+      "cited_expected": true,
+      "latency_s": 4.0
+    },
+    {
+      "q": "StringMax showing E-041",
+      "top_score": 0.746,
+      "oos": false,
+      "top_hit": "Northline StringMax 7.6 Install Manual p.8",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "The inverter has detected an arc fault and will not produce power until the issue is resolved. Turn off the DC disconnect, inspect all DC connectors and cable runs for loose, burned or mismatched connectors (mixing connector brands is a common cause), repair them, then hold the display's OK button for 5 seconds to clear the fault [Northline StringMax 7.6 Install Manual, p.8]. Repeated arc faults on the same string require a full inspection of that string.",
+      "refused_by": null,
+      "citations": [
+        "Northline StringMax 7.6 Install Manual p.8"
+      ],
+      "cited_expected": true,
+      "latency_s": 8.7
+    },
+    {
+      "q": "what breaker size for the StringMax 7.6",
+      "top_score": 0.314,
+      "oos": false,
+      "top_hit": "Northline StringMax 7.6 Install Manual p.6",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Use a 40 A two-pole breaker [Northline StringMax 7.6 Install Manual, p.3]",
+      "refused_by": null,
+      "citations": [
+        "Northline StringMax 7.6 Install Manual p.3"
+      ],
+      "cited_expected": true,
+      "latency_s": 2.6
+    },
+    {
+      "q": "string inverter won't produce, display says grid code not set",
+      "top_score": 0.611,
+      "oos": false,
+      "top_hit": "Northline StringMax 7.6 Install Manual p.6",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Select the grid code on the display [Northline StringMax 7.6 Install Manual, p.8]. \n\nDuring commissioning, choose the grid code that the utility approved. The inverter will not produce until a grid code is selected (display shows E-021 Grid code not set) [Northline StringMax 7.6 Install Manual, p.6].",
+      "refused_by": null,
+      "citations": [
+        "Northline StringMax 7.6 Install Manual p.6",
+        "Northline StringMax 7.6 Install Manual p.8"
+      ],
+      "cited_expected": true,
+      "latency_s": 6.1
+    },
+    {
+      "q": "clearances needed around the StringMax inverter",
+      "top_score": 0.395,
+      "oos": false,
+      "top_hit": "Northline StringMax 7.6 Install Manual p.4",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Clearance Minimum:\nAbove 30 cm [Northline StringMax 7.6 Install Manual, p.4]\nBelow 30 cm [Northline StringMax 7.6 Install Manual, p.4]\nSides 15 cm [Northline StringMax 7.6 Install Manual, p.4]\nFront (service access) 90 cm [Northline StringMax 7.6 Install Manual, p.4]\n\nWhen installing more than one inverter, do not mount one directly above another. [Northline StringMax 7.6 Install Manual, p.4]",
+      "refused_by": null,
+      "citations": [
+        "Northline StringMax 7.6 Install Manual p.4"
+      ],
+      "cited_expected": true,
+      "latency_s": 7.1
+    },
+    {
+      "q": "isolation fault on the string inverter",
+      "top_score": 1.0,
+      "oos": false,
+      "top_hit": "Northline StringMax 7.6 Install Manual p.8",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Check each string's insulation for damaged cables or wet connectors [Northline StringMax 7.6 Install Manual, p.8]\n\nTest each string's insulation resistance using a multimeter to identify any issues that may be causing an isolation fault (low insulation resistance). This will help you determine if there are any problems with the cable runs, connectors, or other components that could be contributing to the issue.",
+      "refused_by": null,
+      "citations": [
+        "Northline StringMax 7.6 Install Manual p.8"
+      ],
+      "cited_expected": true,
+      "latency_s": 7.5
+    },
+    {
+      "q": "MPPT voltage range on the 7.6",
+      "top_score": 1.0,
+      "oos": false,
+      "top_hit": "Northline StringMax 7.6 Install Manual p.3",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "The MPPT voltage range is 200 - 480 V [Northline StringMax 7.6 Install Manual, p.3].",
+      "refused_by": null,
+      "citations": [
+        "Northline StringMax 7.6 Install Manual p.3"
+      ],
+      "cited_expected": true,
+      "latency_s": 3.3
+    },
+    {
+      "q": "can I put strings with different tilt on the same MPPT",
+      "top_score": 0.49,
+      "oos": false,
+      "top_hit": "Northline StringMax 7.6 Install Manual p.5",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "No, according to [Northline StringMax 7.6 Install Manual, p.7], page 7:\n\n\"Strings connected to the same MPPT must have the same number of modules, orientation, and tilt.\"\n\n[Citation: S2]",
+      "refused_by": null,
+      "citations": [
+        "Northline StringMax 7.6 Install Manual p.7"
+      ],
+      "cited_expected": false,
+      "latency_s": 4.7
+    },
+    {
+      "q": "how long to wait after shutting off the StringMax before opening the wiring box",
+      "top_score": 0.458,
+      "oos": false,
+      "top_hit": "Helio HX400 Microinverter Manual p.5",
+      "hit1": false,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "10 minutes [Northline StringMax 7.6 Install Manual, p.2]",
+      "refused_by": null,
+      "citations": [
+        "Northline StringMax 7.6 Install Manual p.2"
+      ],
+      "cited_expected": true,
+      "latency_s": 2.4
+    },
+    {
+      "q": "PowerVault light is solid yellow and it stopped charging",
+      "top_score": 0.737,
+      "oos": false,
+      "top_hit": "Northline PowerVault 10 Datasheet p.2",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "The battery status light being solid yellow indicates that the temperature is out of range, causing charging to be paused. Check the installation manual for recommended operating temperatures [Northline PowerVault 10 Datasheet, p.2]. Ensure the PowerVault 10 is installed in a location with a temperature between 0\u00b0C and 45\u00b0C during charging.\n\n[Northline PowerVault 10 Datasheet, p.2] Installation notes: \"Do not install in a bedroom or other sleeping area, or where the temperature can fall below 0 C during charging; the battery will not charge below 0 C.\"",
+      "refused_by": null,
+      "citations": [
+        "Northline PowerVault 10 Datasheet p.2"
+      ],
+      "cited_expected": true,
+      "latency_s": 11.3
+    },
+    {
+      "q": "how many PowerVault 10 batteries can be stacked",
+      "top_score": 0.697,
+      "oos": false,
+      "top_hit": "Northline PowerVault 10 Datasheet p.1",
+      "hit1": true,
+      "hitk": true,
+      "gated": false,
+      "type": "answer",
+      "answer": "Up to 3 units can be stacked for a total of 30 kWh [Northline PowerVault 10 Datasheet, p.1]",
+      "refused_by": null,
+      "citations": [
+        "Northline PowerVault 10 Datasheet p.1"
+      ],
+      "cited_expected": true,
+      "latency_s": 3.1
+    },
+    {
+      "q": "What size battery should I pair with a 10 kW system?",
+      "top_score": 0.146,
+      "oos": true,
+      "top_hit": "Northline PowerVault 10 Datasheet p.2",
+      "refused": true,
+      "type": "refuse",
+      "answer": "The sources provided do not contain information on pairing battery sizes with solar system sizes. For accurate sizing recommendations, please contact Northline's technical support or consult their sales team for guidance on selecting the appropriate PowerVault battery model to match your specific system requirements.",
+      "refused_by": "model (NOT_COVERED)",
+      "citations": [],
+      "latency_s": 6.5
+    },
+    {
+      "q": "How do I get a permit from my city for rooftop solar?",
+      "top_score": 0.196,
+      "oos": true,
+      "top_hit": "Helio HX Gateway Install Guide p.5",
+      "refused": true,
+      "type": "refuse",
+      "answer": "I couldn't find this in the installation documents I have loaded, so I won't guess. Please check with the manufacturer's technical support.",
+      "refused_by": "score gate",
+      "citations": [],
+      "latency_s": 0.0
+    },
+    {
+      "q": "What's a good recipe for banana bread?",
+      "top_score": 0.0,
+      "oos": true,
+      "top_hit": "Helio HX400 Microinverter Manual p.1",
+      "refused": true,
+      "type": "refuse",
+      "answer": "I couldn't find this in the installation documents I have loaded, so I won't guess. Please check with the manufacturer's technical support.",
+      "refused_by": "score gate",
+      "citations": [],
+      "latency_s": 0.0
+    },
+    {
+      "q": "How much does Helio pay for labor on warranty swaps?",
+      "top_score": 0.372,
+      "oos": true,
+      "top_hit": "Helio HX400 Microinverter Manual p.11",
+      "refused": true,
+      "type": "refuse",
+      "answer": "The sources do not contain information about labor reimbursement for warranty swaps. Contact Helio partner support for more details.",
+      "refused_by": "model (NOT_COVERED)",
+      "citations": [],
+      "latency_s": 3.9
+    },
+    {
+      "q": "What's the torque spec for an IronRidge rail splice?",
+      "top_score": 0.222,
+      "oos": true,
+      "top_hit": "Helio HX400 Microinverter Manual p.4",
+      "refused": true,
+      "type": "refuse",
+      "answer": "I couldn't find this in the installation documents I have loaded, so I won't guess. Please check with the manufacturer's technical support.",
+      "refused_by": "score gate",
+      "citations": [],
+      "latency_s": 0.0
+    },
+    {
+      "q": "Does the net metering rate in California change next year?",
+      "top_score": 0.102,
+      "oos": true,
+      "top_hit": "Helio HX Gateway Install Guide p.5",
+      "refused": true,
+      "type": "refuse",
+      "answer": "I couldn't find this in the installation documents I have loaded, so I won't guess. Please check with the manufacturer's technical support.",
+      "refused_by": "score gate",
+      "citations": [],
+      "latency_s": 0.0
+    },
+    {
+      "q": "How do I configure a Tesla Powerwall backup gateway?",
+      "top_score": 0.185,
+      "oos": true,
+      "top_hit": "Northline PowerVault 10 Datasheet p.2",
+      "refused": true,
+      "type": "refuse",
+      "answer": "The sources provided do not contain information on configuring a Tesla Powerwall backup gateway. The Tesla Powerwall is not mentioned in any of the sources, and the configuration instructions are specific to the Helio HX Gateway system. For configuration instructions specific to the Tesla Powerwall backup gateway, please contact Tesla's technical support directly.",
+      "refused_by": "model (NOT_COVERED)",
+      "citations": [],
+      "latency_s": 8.1
+    },
+    {
+      "q": "What fall protection harness should my crew use?",
+      "top_score": 0.181,
+      "oos": true,
+      "top_hit": "Northline StringMax 7.6 Install Manual p.1",
+      "refused": true,
+      "type": "refuse",
+      "answer": "I couldn't find this in the installation documents I have loaded, so I won't guess. Please check with the manufacturer's technical support.",
+      "refused_by": "score gate",
+      "citations": [],
+      "latency_s": 0.0
+    },
+    {
+      "q": "Is it better to lease or buy a solar system?",
+      "top_score": 0.183,
+      "oos": true,
+      "top_hit": "Helio HX Gateway Install Guide p.5",
+      "refused": true,
+      "type": "refuse",
+      "answer": "I couldn't find this in the installation documents I have loaded, so I won't guess. Please check with the manufacturer's technical support.",
+      "refused_by": "score gate",
+      "citations": [],
+      "latency_s": 0.0
+    },
+    {
+      "q": "how do I size conductors for a 200 ft wire run to a detached garage",
+      "top_score": 0.14,
+      "oos": true,
+      "top_hit": "Helio HX Gateway Install Guide p.5",
+      "refused": true,
+      "type": "refuse",
+      "answer": "I couldn't find this in the installation documents I have loaded, so I won't guess. Please check with the manufacturer's technical support.",
+      "refused_by": "score gate",
+      "citations": [],
+      "latency_s": 0.0
+    },
+    {
+      "q": "One of the micros on this job isn't right",
+      "vague": true,
+      "oos": false,
+      "type": "clarify",
+      "answer": "Can you tell me what's not quite right about that particular microinverter? Is it not reporting to the gateway, is its LED light showing an error color, or are there any other symptoms you've observed?",
+      "top_score": 0.037,
+      "top_hit": "",
+      "latency_s": 6.2
+    },
+    {
+      "q": "my inverter isn't working",
+      "vague": true,
+      "oos": false,
+      "type": "clarify",
+      "answer": "What is the symptom you're experiencing with your inverter? Is it not turning on, producing no power, or showing an error message?",
+      "top_score": 0.442,
+      "top_hit": "",
+      "latency_s": 3.9
+    },
+    {
+      "q": "something is off with the gateway",
+      "vague": true,
+      "oos": false,
+      "type": "clarify",
+      "answer": "Can you please provide more details about what's not working as expected with the gateway? For example, are there any error messages or lights indicating a problem?",
+      "top_score": 0.172,
+      "top_hit": "",
+      "latency_s": 4.7
+    }
+  ]
+}
