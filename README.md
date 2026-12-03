@@ -4,7 +4,13 @@
 
 It runs entirely on your own computer with a local model in [LM Studio](https://lmstudio.ai). No API keys, no cloud.
 
-<!-- SCREENSHOTS: added after the real LM Studio run -->
+![An answer in numbered steps, each citing the manual page](docs/screenshots/01-answer-with-citations.png)
+
+| Asks a clarifying question when vague | Says so when the manuals don't cover it |
+|---|---|
+| ![Clarifying question](docs/screenshots/02-clarifying-question.png) | ![Refusal](docs/screenshots/03-refusal.png) |
+
+![Evaluate tab: every test question's match score against the refusal threshold](docs/screenshots/05-evaluate-tab.png)
 
 ## Why I built it
 
@@ -23,8 +29,28 @@ I spent years supporting solar installers in the field. The hard part of that jo
 
 ## Results
 
-<!-- RESULTS: filled in from the real LM Studio run -->
-_Results from a real run with a local model are being added._
+Real run on a laptop (Intel i5, 4 GB NVIDIA GPU) with Llama 3.1 8B in LM Studio and the nomic
+embedding model, on 45 test questions. Full output: [`docs/results/eval_full.json`](docs/results/eval_full.json).
+
+| | Result |
+|---|---|
+| Answerable questions answered (32) | **32 of 32** |
+| Out-of-scope questions refused (10) | **10 of 10** |
+| Vague openers answered with a clarifying question (3) | **3 of 3** |
+| Answers citing the expected manual page | 91% |
+| Right page ranked first / in top 5 | 97% / 100% |
+| Time per question | about 5 to 8 s |
+
+Example answer: *"Torque the mounting bolt to 9 N-m (80 in-lb). [Helio HX400 Microinverter Manual, p.4]"*
+Example clarifying question, for "something is off with the gateway": *"What symptom are you
+experiencing with the gateway? Is it not showing online in the app, lights are flashing or solid
+amber/off, or something else?"*
+
+Getting there took two fixes found only in real runs. With embeddings, unrelated questions still
+looked "similar enough", so the gate now needs both a good meaning match and enough shared keywords
+(off-topic refusals went from 1 in 10 to 10 in 10). And the model wrote citations in several styles
+(`[Citation: S1, page 11]`), which the checker read as no citation; normalizing them removed the last
+two wrong refusals.
 
 Measured without any model (search only, keyword mode): the right page is in the **top 5 for 32 of 32** answerable questions and **ranked first for 28 of 32**. The match-score gate alone refuses **9 of 10** out-of-scope questions; the one it lets through ("how much does Helio pay for labor on warranty swaps?") is left for the model to decline.
 
