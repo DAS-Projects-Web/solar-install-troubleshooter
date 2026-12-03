@@ -152,12 +152,10 @@ def postprocess(raw, hits):
         return {"type": "refuse", "text": text, "sources": hits, "refused_by": "model (NOT_COVERED)"}
 
     # Every [S#] must point at a source we actually provided. Normalize the forms small models use:
-    # (S1), [Source 1], [S1, p.6], [S1, S3] -> [S1] / [S1][S3].
+    # (S1), [Source 1], [S1, p.6], [Citation: S1, page 11], [S1, S3] -> [S1] / [S1][S3].
     text = re.sub(r"[\[(]\s*Source\s*(\d+)\s*[\])]", r"[S\1]", text, flags=re.I)
-    text = re.sub(r"\(\s*(S\d+)\s*\)", r"[\1]", text)
-    text = re.sub(r"\[\s*(S\d+)\s*,\s*(?:p\.?|page)\s*\d+\s*\]", r"[\1]", text, flags=re.I)
-    text = re.sub(r"\[\s*(S\d+(?:\s*,\s*S\d+)+)\s*\]",
-                  lambda m: "".join(f"[{s.strip()}]" for s in m.group(1).split(",")), text)
+    text = re.sub(r"[\[(]([^\[\]()\n]{0,60}?\bS\d+\b[^\[\]()\n]{0,60})[\])]",
+                  lambda m: "".join(f"[{x}]" for x in re.findall(r"\bS\d+\b", m.group(1))), text)
     cited = sorted({int(n) for n in re.findall(r"\[S(\d+)\]", text)})
     valid = [n for n in cited if 1 <= n <= len(hits)]
     if not valid:

@@ -63,6 +63,9 @@ def test_postprocess_citations():
     assert r["type"] == "answer" and "[Guide A, p.4]" in r["text"] and "[Guide B, p.2]" in r["text"]
     assert "citation removed" in r["text"] and {c["page"] for c in r["citations"]} == {4, 2}
     assert postprocess("ANSWER: no cites here", hits)["refused_by"] == "citation check"
+    for form in ("[Citation: S1]", "[Citation: S1, page 11]", "(S1)", "[Source 1]", "[S1, p.4]"):
+        r = postprocess(f"ANSWER: Use Replace device.\n\n{form}", hits)
+        assert r["type"] == "answer" and "[Guide A, p.4]" in r["text"], form
     assert postprocess("**CLARIFY:** Which model?", hits)["type"] == "clarify"
     assert postprocess("NOT_COVERED: nope", hits)["type"] == "refuse"
 
