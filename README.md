@@ -2,6 +2,8 @@
 
 **A field-support assistant for solar installers.** Ask it what you're seeing on the roof ("micro is flashing orange and isn't in the app") and it answers from the install manuals in numbered steps, citing the exact page. Click a citation and the manual opens on that page. If the question is too vague it asks one clarifying question, like a good phone agent. If the manuals don't cover it, it says so instead of guessing.
 
+![Demo](docs/demo.gif)
+
 It runs entirely on your own computer with a local model in [LM Studio](https://lmstudio.ai). No API keys, no cloud.
 
 ![An answer in numbered steps, each citing the manual page](docs/screenshots/01-answer-with-citations.png)
